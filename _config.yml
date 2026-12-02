@@ -25,3 +25,4 @@ exclude:
   - CHANGELOG.md
   - ROADMAP.md
   - CITATION.cff
+  - CLAUDE.md
