@@ -8,7 +8,7 @@ instead of assuming them.
 The original was a bare row mean over the raw columns. That is fine when every
 indicator is already a 0-1 coverage share pointing the same way, which is the
 case this function still serves, and wrong the moment one of them is a mortality
-rate or a rupee figure, which is why the default now normalises.
+rate or a rupee figure, which is what `normalise=True` is for.
 """
 
 from __future__ import annotations

@@ -43,7 +43,7 @@ def nearest_neighbor_match(df, treatment, caliper=0.1, replace=False):
                 used.add(best)
             matches.append({"treated_idx": idx, "control_idx": best, "distance": dists[best]})
 
-    return pd.DataFrame(matches)
+    return pd.DataFrame(matches, columns=["treated_idx", "control_idx", "distance"])
 
 
 def balance_table(df, treatment, covariates, matches):
@@ -79,10 +79,19 @@ def balance_table(df, treatment, covariates, matches):
 
 
 def estimate_att(df, outcome, matches):
-    """Estimate ATT on matched sample."""
+    """
+    Estimate ATT on matched sample.
+
+    The standard error is the sample standard deviation of the pair differences
+    over the square root of the number of pairs. It treats the propensity score
+    as known and the pairs as independent, so it does not apply when controls
+    were matched with replacement.
+    """
+    if len(matches) < 2:
+        raise ValueError("estimate_att: at least two matched pairs are needed")
     t_outcomes = df.loc[matches["treated_idx"], outcome].values
     c_outcomes = df.loc[matches["control_idx"], outcome].values
     diff = t_outcomes - c_outcomes
     att = diff.mean()
-    se = diff.std() / np.sqrt(len(diff))
+    se = diff.std(ddof=1) / np.sqrt(len(diff))
     return {"att": round(att, 3), "se": round(se, 3), "n_pairs": len(diff)}

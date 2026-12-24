@@ -1,10 +1,14 @@
-# Exploratory Data Analysis (EDA)
+# Exploratory data analysis
 
-Scripts to generate summary statistics and grouped insights.
+`profile_data_quick.py` writes an HTML profile of a table in one call:
 
-Includes:
-- Basic EDA reporting
-- Correlation matrices
-- Group-based comparisons (e.g., gender, caste)
+```python
+from eda.profile_data_quick import generate_profile
+generate_profile(df, "report.html")
+```
 
-Tools: `pandas`, `matplotlib`, `seaborn`
+The report prints sample rows and the most frequent values of every column. With
+survey microdata, treat it as confidential, like the data it describes.
+
+By default `ydata-profiling` reports the size of each table to its maker. This
+module switches that off.

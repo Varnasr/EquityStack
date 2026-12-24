@@ -1,9 +1,5 @@
+### Spatial tools
 
-### Spatial Tools
-
-EquityStack uses:
-- `geopandas` for reading, transforming, and joining shapefiles
-- `folium` for interactive mapping (especially useful for dashboards)
-- Sample `.geojson` and `.csv` overlays for public health or climate data
-
-These tools let you generate programmatic maps and embed them in reports or dashboards.
+`visualisation/map_district_level_data.py` reads a boundary file with `geopandas`,
+joins your table to it on `district`, and draws an interactive map with `folium`.
+The repository ships no boundary file, so bring your own shapefile or GeoJSON.

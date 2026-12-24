@@ -14,6 +14,20 @@ updates:
   - dependencies
   commit-message:
     prefix: 'Chore:'
+  # ydata-profiling 4.18.4 refuses these versions, so a pull request that raises
+  # them cannot install. Remove this list when ydata-profiling allows them or
+  # leaves requirements.txt.
+  ignore:
+  - dependency-name: pandas
+    versions: ['>=3.0']
+  - dependency-name: numpy
+    versions: ['>=2.4']
+  - dependency-name: scipy
+    versions: ['>=1.17']
+  - dependency-name: matplotlib
+    versions: ['>=3.10.1']
+  - dependency-name: setuptools
+    versions: ['>=81']
   groups:
     pip-minor-and-patch:
       update-types:

@@ -1,39 +1,23 @@
-# EquityStack Roadmap
+# EquityStack roadmap
 
-Current development priorities and planned work.
+The repository is Stable, so nothing below has a date. The open items are ideas.
 
----
+## Done
 
-## v1.0 — Complete (2025-04-19)
+- [x] Inequality measures, decompositions and benefit incidence, survey-weighted
+- [x] Design-based standard errors for stratified, clustered surveys
+- [x] Difference-in-differences, propensity score matching and regression discontinuity
+- [x] Composite indices with stated direction, normalisation and weights
+- [x] Cleaning, input and output, validation, VIF and two chart helpers
+- [x] Two notebooks and two sample datasets
+- [x] A site at varnasr.github.io/EquityStack
 
-- [x] Modular folder structure with core modules
-- [x] Data cleaning utilities (column names, dtypes, missing values)
-- [x] Input validation with Pydantic
-- [x] I/O helpers (chunked CSV, Stata/SPSS import, Excel export)
-- [x] Multicollinearity checks (VIF)
-- [x] Visualisation (annotated bar charts, district-level maps)
-- [x] Public health access index
-- [x] 2 working Jupyter notebooks (gender summary, WEE time-use)
-- [x] Test suite (10 pytest files)
-- [x] Sample datasets
+## Ideas
 
-## v1.1 — In Progress
+- [ ] Survey-weighted regression with design-based standard errors
+- [ ] Notebooks that use `inequality/` and `survey_estimation/` on public data
+- [ ] A bootstrap over primary sampling units as a function, where
+      `inequality/README.md` now gives a recipe
 
-- [ ] EDA module: correlation matrices, group summaries, data profiling
-- [ ] Modelling: logistic regression evaluation, OLS summary tables
-- [ ] Social sector: climate risk flags, education outcomes, gender disaggregation
-- [ ] More Jupyter notebooks with worked examples
-- [ ] NLP utilities for text-based survey analysis
-- [ ] Public API integration (NFHS, World Bank)
-
-## v1.2 — Planned
-
-- [ ] Visualisation: categorical distributions, regression diagnostics, time series
-- [ ] GitHub Pages documentation site
-- [ ] Command-line interface for common tasks
-- [ ] Expanded sample datasets (education, climate, WEE)
-- [ ] Automated data quality reports
-
----
-
-For suggestions, open an [issue](https://github.com/Varnasr/EquityStack/issues) or start a [discussion](https://github.com/Varnasr/EquityStack/discussions).
+For suggestions, open an [issue](https://github.com/Varnasr/EquityStack/issues)
+or start a [discussion](https://github.com/Varnasr/EquityStack/discussions).

@@ -1,12 +1,11 @@
-# Social Sector Snippets
+# Social sector
 
-Scripts relevant to education, gender, WEE, health access, and resilience.
+`composite_index.py` combines several indicators into one score. The direction of
+each indicator, the normalisation and the weights are arguments, and the choices
+are recorded on the result. `rank_sensitivity` shows how far the ranking moves
+when the normalisation changes.
 
-Includes:
-- Gender-disaggregated summaries
-- Time use metrics
-- Education outcome comparisons
-- Public health access index
-- Climate risk flagging
+`public_health_access_index.py` averages access indicators that already share a
+scale. Pass `normalise=True` when the units differ.
 
 Tools: `pandas`, `numpy`
