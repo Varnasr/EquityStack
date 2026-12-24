@@ -5,19 +5,13 @@
 #
 # Every version below was resolved together and verified on Python 3.12, which
 # is what CI runs, on 24 December 2026 in a fresh environment, with the full test suite
-# green (119 tests). Raise them deliberately, together, and re-run the suite; do
+# green (118 tests). Raise them deliberately, together, and re-run the suite; do
 # not let a resolver do it silently.
-#
-# ydata-profiling 4.18.4 is the newest release and it holds four of the others
-# back: pandas below 3, numpy below 2.4, scipy below 1.17 and matplotlib at 3.10
-# or lower. It is used by eda/profile_data_quick.py alone. Without it and
-# setuptools, the rest of the suite passes on pandas 3.1.2, numpy 2.5.5, scipy
-# 1.18.1 and matplotlib 3.11.2 (also checked on 24 December 2026).
 
-pandas==2.3.3
-numpy==2.3.5
-scipy==1.16.3
-matplotlib==3.10.0
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
 seaborn==0.13.2
 statsmodels==0.15.0
 geopandas==1.2.1
@@ -26,9 +20,3 @@ openpyxl==3.1.5
 xlsxwriter==3.3.7
 pyreadstat==1.3.9
 pydantic==2.14.4
-
-# Was pandas-profiling, which the maintainers renamed to ydata-profiling at
-# version 4 and no longer publish. It imports pkg_resources, which setuptools 81
-# removed, so on a fresh Python 3.12 it does not import without the second pin.
-ydata-profiling==4.18.4
-setuptools==80.10.2
