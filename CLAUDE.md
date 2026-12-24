@@ -8,13 +8,13 @@ Python scripts and notebooks for development sector data workflows. Part of the
 
 ## Layout
 
-`cleaning/`, `eda/`, `modelling/`, `validation/`, `io_helpers/`,
+`cleaning/`, `modelling/`, `validation/`, `io_helpers/`,
 `impact_evaluation/`, `social_sector/`, `visualisation/`, plus the two that
 carry the repository: `inequality/` for distributional analysis and
 `survey_estimation/` for design-based estimates from complex surveys.
 Notebooks in `notebooks/`, small CSVs in `sample_data/`, tests in `tests/`.
 
-Sizes, so nobody has to guess again: 119 tests, and `inequality/` (about 1,170
+Sizes, so nobody has to guess again: 118 tests, and `inequality/` (about 1,170
 lines) plus `survey_estimation/` (357) plus `impact_evaluation/` (270) are most
 of the substance. The rest is technique taught against stand-in data, and some
 of it is a handful of lines. That is a deliberate split, not neglect, but do not
@@ -33,28 +33,17 @@ watching is a CI failure waiting for a quiet week. Every version in
 24 December 2026 and the suite is green. Raise them deliberately and together,
 then re-run the suite. Do not let a resolver do it silently.
 
-**One package holds four back.** `ydata-profiling` 4.18.4, the newest release on
-24 December 2026, requires pandas below 3, numpy below 2.4, scipy below 1.17 and
-matplotlib at 3.10 or lower. That is why Dependabot's #32 (pandas 3) and #37
-(numpy 2.5 and six others) failed: pip could not install them, and no test ran.
-It is used by one function, `generate_profile` in `eda/profile_data_quick.py`.
-With it and `setuptools` taken out, everything else passes on pandas 3.1.2,
-numpy 2.5.5, scipy 1.18.1 and matplotlib 3.11.2. Whether to drop the function is
-the owner's decision and has not been taken. `.github/dependabot.yml` ignores the
-versions it refuses; remove that list in the same change.
+**`eda/` was removed on 24 December 2026, by the owner's decision.** It held one
+function, `generate_profile`, a wrapper around `ydata-profiling`. That package's
+newest release (4.18.4) refuses pandas 3, numpy 2.4, scipy 1.17 and matplotlib
+above 3.10, so Dependabot's #32 and #37 could not install. It also needed an old
+setuptools and sent the size of every table it profiled to its maker. Do not add
+it back to `requirements.txt`; anyone who wants a report can install it in an
+environment of its own.
 
-Three things a future session should know:
-
-- `pandas-profiling` was replaced by `ydata-profiling`, which the maintainers
-  renamed at version 4. It imports `pkg_resources`, which setuptools 81 removed,
-  so on a fresh 3.12 it did not import at all, and nothing noticed because no
-  test called it. `setuptools` is pinned for that reason and
-  `tests/test_profile_data.py` runs it.
-- It also sends the row and column count of every table it profiles to its maker.
-  The module switches that off, and the test fails if a request is made.
-- pandas 3 gives text columns a string type of their own. `np.issubdtype` raises
-  on it, which is how `flag_outliers` failed. Ask `pd.api.types` instead, and do
-  not test for `object`.
+pandas 3 gives text columns a string type of their own. `np.issubdtype` raises on
+it, which is how `flag_outliers` failed. Ask `pd.api.types` instead, and do not
+test for `object`.
 
 ## Testing
 

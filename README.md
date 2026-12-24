@@ -36,7 +36,6 @@ theil_decomposition(df.consumption, groups=df.state)
 | Module | What it does |
 | --- | --- |
 | `cleaning/` | Column names, types, missing values, outlier flags, a cleaning log |
-| `eda/` | One call that writes an HTML profile of a table, through `ydata-profiling` |
 | `impact_evaluation/` | Difference-in-differences, propensity score matching, regression discontinuity |
 | `validation/` | An example Pydantic model, a file path and a reporting year, to copy for your own inputs |
 | `io_helpers/` | Chunked CSV reading, Stata and SPSS import, formatted Excel export |
@@ -58,7 +57,7 @@ and were verified together.
 git clone https://github.com/Varnasr/EquityStack.git
 cd EquityStack
 pip install -r requirements.txt
-PYTHONPATH=$(pwd) pytest tests/      # 119 tests
+PYTHONPATH=$(pwd) pytest tests/      # 118 tests
 ```
 
 ## The family

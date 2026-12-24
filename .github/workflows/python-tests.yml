@@ -21,8 +21,8 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        # The pins in requirements.txt were resolved together on 3.12. The
-        # file says what holds pandas, numpy, scipy and matplotlib back.
+        # The pins in requirements.txt were resolved together on 3.12, and
+        # numpy 2.5 and scipy 1.18 need it.
         python-version: '3.12'
 
     - name: Install dependencies
