@@ -44,6 +44,11 @@ in the richest. A run that does not land within a few tenths of that has a
 fault upstream. The three usual ones: an unscaled weight, a subgroup filtered
 before estimation, an anthropometry flag divided instead of dropped.
 
+NFHS-5 is still the newest round this can be run on. The NFHS-6 (2023-24) fact
+sheets came out on 29 May 2026 and give 29.3 per cent, a provisional figure
+([PIB, 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288850)). No
+unit-level file had been found on 24 December 2026.
+
 ## Tests
 
 ```

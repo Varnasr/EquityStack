@@ -14,8 +14,8 @@ carry the repository: `inequality/` for distributional analysis and
 `survey_estimation/` for design-based estimates from complex surveys.
 Notebooks in `notebooks/`, small CSVs in `sample_data/`, tests in `tests/`.
 
-Sizes, so nobody has to guess again: 101 tests, and `inequality/` (about 950
-lines) plus `survey_estimation/` (357) plus `impact_evaluation/` (220) are most
+Sizes, so nobody has to guess again: 119 tests, and `inequality/` (about 1,170
+lines) plus `survey_estimation/` (357) plus `impact_evaluation/` (270) are most
 of the substance. The rest is technique taught against stand-in data, and some
 of it is a handful of lines. That is a deliberate split, not neglect, but do not
 describe a five-line snippet folder as a module in any user-facing copy: an
@@ -29,31 +29,49 @@ pytest with plain asserts. Match it.
 **Pinned exactly, on purpose.** The maintenance policy asks that a clone still
 run years from now, and an unpinned set on a Stable repository nobody is
 watching is a CI failure waiting for a quiet week. Every version in
-`requirements.txt` was resolved together and verified on Python 3.11, and on 3.12
-for the move of CI to 3.12 on 2 November 2026, with the suite green. Raise them deliberately and together, then re-run the suite. Do not
-let a resolver do it silently.
+`requirements.txt` was resolved together in a fresh Python 3.12 environment on
+24 December 2026 and the suite is green. Raise them deliberately and together,
+then re-run the suite. Do not let a resolver do it silently.
 
-Two things a future session should know:
+**One package holds four back.** `ydata-profiling` 4.18.4, the newest release on
+24 December 2026, requires pandas below 3, numpy below 2.4, scipy below 1.17 and
+matplotlib at 3.10 or lower. That is why Dependabot's #32 (pandas 3) and #37
+(numpy 2.5 and six others) failed: pip could not install them, and no test ran.
+It is used by one function, `generate_profile` in `eda/profile_data_quick.py`.
+With it and `setuptools` taken out, everything else passes on pandas 3.1.2,
+numpy 2.5.5, scipy 1.18.1 and matplotlib 3.11.2. Whether to drop the function is
+the owner's decision and has not been taken. `.github/dependabot.yml` ignores the
+versions it refuses; remove that list in the same change.
 
-- `pandas-profiling` was replaced by `ydata-profiling`. The maintainers renamed
-  the package at version 4 and the import path changed with it. The old one does
-  not merely warn: on Python 3.11 it fails to install, because its `htmlmin`
-  dependency cannot build a wheel. CI survived on 3.10 alone.
-- `validation/` uses pydantic's `@validator`, which is deprecated in pydantic 2
-  and removed in 3. The pin holds it at 2.13.5. Whoever raises pydantic will need
-  to move those to `@field_validator` in the same change.
+Three things a future session should know:
+
+- `pandas-profiling` was replaced by `ydata-profiling`, which the maintainers
+  renamed at version 4. It imports `pkg_resources`, which setuptools 81 removed,
+  so on a fresh 3.12 it did not import at all, and nothing noticed because no
+  test called it. `setuptools` is pinned for that reason and
+  `tests/test_profile_data.py` runs it.
+- It also sends the row and column count of every table it profiles to its maker.
+  The module switches that off, and the test fails if a request is made.
+- pandas 3 gives text columns a string type of their own. `np.issubdtype` raises
+  on it, which is how `flag_outliers` failed. Ask `pd.api.types` instead, and do
+  not test for `object`.
 
 ## Testing
 
 `.github/workflows/python-tests.yml` runs `pytest tests/` on pull requests and
-pushes to main on Python 3.12. **101 tests**, verified on 2026-09-23 against the
-pinned set on Python 3.11 and again on 2 November 2026 on 3.12. The move was
-forced by numpy 2.5, which publishes no 3.11 wheel (Dependabot's PR #37 failed to
-install for that reason).
+pushes to main on Python 3.12.
 
-This said 25 for as long as the file existed, and so did the header comment in
-`requirements.txt`, while the Layout section above said 101. Two numbers for one
-suite, in one repository, and nothing compared either against `pytest`.
+The number of tests used to be written in seven places and compared with nothing:
+it said 25 in this file and in `requirements.txt` long after the suite had 101.
+`tests/test_stated_counts.py` now compares each of them with what pytest
+collected, and skips itself when only part of the suite is run. After adding a
+test, run the whole suite and change the numbers it names. openstacks.dev also
+states the number, in `Varnasr/OpenStacks-for-Change`, and nothing here can see
+that.
+
+`impact_evaluation/` had no tests until 24 December 2026. The regression
+discontinuity file had claimed an Imbens-Kalyanaraman bandwidth and a McCrary
+test, and computed neither. Name a method only when the code computes it.
 
 ```
 pip install -r requirements.txt

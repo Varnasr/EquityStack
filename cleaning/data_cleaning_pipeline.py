@@ -50,17 +50,18 @@ class CleaningPipeline:
     def handle_missing(self, strategy="drop", threshold=0.5, fill_value=None):
         """
         Handle missing values.
-        strategy: 'drop' drops rows above threshold, 'fill' fills with value,
-                  'median' fills numeric with median, 'mode' fills with mode
+        strategy: 'drop' drops columns whose missing share is above threshold,
+                  'fill' fills with value, 'median' fills numeric columns with
+                  their median, 'mode' fills every column with its mode
         """
-        before = len(self.df)
         if strategy == "drop":
-            # Drop columns with too many missing values
-            col_threshold = len(self.df) * threshold
+            # Compare the missing share itself. dropna's thresh counts values
+            # that are present, so passing it threshold * rows is right only
+            # when threshold is 0.5.
             cols_before = len(self.df.columns)
-            self.df = self.df.dropna(axis=1, thresh=int(col_threshold))
+            self.df = self.df.loc[:, ~(self.df.isna().mean() > threshold)]
             dropped_cols = cols_before - len(self.df.columns)
-            self._log_step("Drop sparse columns", f"Dropped {dropped_cols} columns (>{threshold*100}% missing)")
+            self._log_step("Drop sparse columns", f"Dropped {dropped_cols} columns (>{threshold:.0%} missing)")
         elif strategy == "fill":
             self.df = self.df.fillna(fill_value)
             self._log_step("Fill missing", f"Filled with {fill_value}")
@@ -98,7 +99,12 @@ class CleaningPipeline:
     def flag_outliers(self, columns, method="iqr", factor=1.5):
         """Flag outliers using IQR method. Adds _outlier boolean columns."""
         for col in columns:
-            if col not in self.df.columns or not np.issubdtype(self.df[col].dtype, np.number):
+            if col not in self.df.columns:
+                continue
+            # The pandas test understands every column type. numpy's issubdtype
+            # raises on the string type pandas 3 gives text columns.
+            values = self.df[col]
+            if not pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values):
                 continue
             q1 = self.df[col].quantile(0.25)
             q3 = self.df[col].quantile(0.75)

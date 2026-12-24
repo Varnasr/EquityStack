@@ -1,10 +1,9 @@
 # Cleaning
 
-Reusable functions for cleaning raw datasets.
-
-Includes:
-- Renaming columns to snake_case
-- Handling missing values
-- Converting data types safely
+- `clean_column_names.py`: snake_case column names.
+- `convert_dtypes.py`: type conversion that reports a failure and carries on.
+- `handle_missing_values.py`: drop, fill or flag missing values.
+- `data_cleaning_pipeline.py`: `CleaningPipeline` does these in sequence, flags
+  outliers by the interquartile range and keeps a log of every step.
 
 Tools: `pandas`, `numpy`

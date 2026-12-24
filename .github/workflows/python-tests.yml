@@ -21,10 +21,8 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        # 3.12. The pins in requirements.txt were resolved together and the
-        # suite (101 tests) passes on 3.12 as it did on 3.11 (checked 2 Nov 2026).
-        # CI moved from 3.11 because numpy 2.5 publishes no Python 3.11 wheel, so
-        # every Dependabot numpy bump failed to install here.
+        # The pins in requirements.txt were resolved together on 3.12. The
+        # file says what holds pandas, numpy, scipy and matplotlib back.
         python-version: '3.12'
 
     - name: Install dependencies

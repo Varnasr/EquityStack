@@ -1,33 +1,15 @@
-# Test Suite for Snippets Repository
-
-This folder contains automated tests for all core `.py` scripts in the repo.  
-These are **sanity checks** to ensure that each function runs with expected inputs and does not raise errors.
-
-## How to Run
-
-1. Install dependencies:
+# Tests
 
 ```
 pip install -r requirements.txt
 pip install pytest
+PYTHONPATH=$(pwd) pytest tests/
 ```
 
-2. Run the test suite:
+The tests for `inequality/`, `survey_estimation/` and `impact_evaluation/` compare
+results with answers known without the code: closed forms, identities and values
+worked out by hand. The rest check that each helper does what it says on a small
+table. No external data is needed.
 
-```
-pytest tests/
-```
-
-## Coverage
-
-This suite tests:
-
-- Data cleaning (`clean_column_names`, `handle_missing_values`, `convert_dtypes`)
-- IO helpers (read large CSVs, Excel export)
-- Modelling (VIF checks)
-- Visualisation (annotated bar charts)
-- Validation (with `pydantic`)
-- Social sector metrics (access index)
-
-Tests use simulated or temporary in-memory data — no external inputs are required.
-
+`test_stated_counts.py` compares the number of tests written in the documents
+with the number pytest collected.

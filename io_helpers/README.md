@@ -1,9 +1,7 @@
-# I/O Helpers
+# Input and output
 
-Input/output functions for large datasets and exports.
+- `read_large_csv_chunked.py`: read a large CSV in chunks.
+- `read_stata_spss.py`: read Stata `.dta` and SPSS `.sav` files.
+- `export_formatted_excel.py`: write a table to a formatted Excel sheet.
 
-Includes:
-- Reading CSVs in chunks
-- Exporting summaries to clean tables
-
-Tools: `pandas`, `csv`, `os`
+Tools: `pandas`, `pyreadstat`, `xlsxwriter`

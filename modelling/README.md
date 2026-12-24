@@ -1,10 +1,6 @@
 # Modelling
 
-Snippets to support regression modelling and evaluation.
-
-Includes:
-- OLS summary outputs
-- Logistic regression with diagnostics
-- Multicollinearity checks using VIF
+`check_multicollinearity.py` returns the variance inflation factor of each
+predictor.
 
 Tools: `statsmodels`, `pandas`
