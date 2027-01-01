@@ -9,7 +9,7 @@
 # not let a resolver do it silently.
 
 pandas==3.1.2
-numpy==2.5.5
+numpy==2.6.0
 scipy==1.18.1
 matplotlib==3.11.2
 seaborn==0.13.2
